@@ -1,5 +1,11 @@
 # Amazon heatmap
 
+## Endpoints
+
+- [gitea](https://host/api/v1/users/petrubraha/heatmap?token=token)
+- [github](https://docs.github.com/en/rest/activity/events?apiVersion=2026-03-10#list-events-for-the-authenticated-user)
+- [gitlab](https://gitlab.com/users/petrubraha/calendar.json)
+
 ## How the data was made
 
 1. **From the picture:** `amazon_heatmap_to_json.py` reads the orange squares in `amazon-heatmap.jpg` (7 Jul – 6 Nov 2025). Each square's shade gives its level, from 1 to 4. A shade doesn't show the exact count, so each level gets the middle of an equal-sized count range. The ranges are sized so all days add up to 773, the total in `amazon-context.txt`. 6 Nov is set to 1, from the tooltip. Output: `amazon-heatmap.json`.
