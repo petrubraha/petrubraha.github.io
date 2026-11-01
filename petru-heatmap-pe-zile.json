@@ -1,0 +1,518 @@
+[
+  {
+    "timestamp": 1773792000,
+    "contributions": 6
+  },
+  {
+    "timestamp": 1773878400,
+    "contributions": 3
+  },
+  {
+    "timestamp": 1774051200,
+    "contributions": 10
+  },
+  {
+    "timestamp": 1774137600,
+    "contributions": 16
+  },
+  {
+    "timestamp": 1774224000,
+    "contributions": 7
+  },
+  {
+    "timestamp": 1774483200,
+    "contributions": 4
+  },
+  {
+    "timestamp": 1774569600,
+    "contributions": 2
+  },
+  {
+    "timestamp": 1774828800,
+    "contributions": 3
+  },
+  {
+    "timestamp": 1774915200,
+    "contributions": 2
+  },
+  {
+    "timestamp": 1775001600,
+    "contributions": 2
+  },
+  {
+    "timestamp": 1775088000,
+    "contributions": 14
+  },
+  {
+    "timestamp": 1775174400,
+    "contributions": 4
+  },
+  {
+    "timestamp": 1775260800,
+    "contributions": 3
+  },
+  {
+    "timestamp": 1776038400,
+    "contributions": 74
+  },
+  {
+    "timestamp": 1776124800,
+    "contributions": 27
+  },
+  {
+    "timestamp": 1776211200,
+    "contributions": 12
+  },
+  {
+    "timestamp": 1776297600,
+    "contributions": 19
+  },
+  {
+    "timestamp": 1776384000,
+    "contributions": 3
+  },
+  {
+    "timestamp": 1776470400,
+    "contributions": 44
+  },
+  {
+    "timestamp": 1776556800,
+    "contributions": 8
+  },
+  {
+    "timestamp": 1776729600,
+    "contributions": 9
+  },
+  {
+    "timestamp": 1776816000,
+    "contributions": 34
+  },
+  {
+    "timestamp": 1776902400,
+    "contributions": 1
+  },
+  {
+    "timestamp": 1776988800,
+    "contributions": 3
+  },
+  {
+    "timestamp": 1777075200,
+    "contributions": 10
+  },
+  {
+    "timestamp": 1777161600,
+    "contributions": 1
+  },
+  {
+    "timestamp": 1777248000,
+    "contributions": 12
+  },
+  {
+    "timestamp": 1777334400,
+    "contributions": 1
+  },
+  {
+    "timestamp": 1777420800,
+    "contributions": 37
+  },
+  {
+    "timestamp": 1777507200,
+    "contributions": 58
+  },
+  {
+    "timestamp": 1777593600,
+    "contributions": 28
+  },
+  {
+    "timestamp": 1777680000,
+    "contributions": 3
+  },
+  {
+    "timestamp": 1777852800,
+    "contributions": 21
+  },
+  {
+    "timestamp": 1777939200,
+    "contributions": 17
+  },
+  {
+    "timestamp": 1778025600,
+    "contributions": 14
+  },
+  {
+    "timestamp": 1778112000,
+    "contributions": 16
+  },
+  {
+    "timestamp": 1778284800,
+    "contributions": 36
+  },
+  {
+    "timestamp": 1778371200,
+    "contributions": 1
+  },
+  {
+    "timestamp": 1778716800,
+    "contributions": 31
+  },
+  {
+    "timestamp": 1779148800,
+    "contributions": 2
+  },
+  {
+    "timestamp": 1780185600,
+    "contributions": 13
+  },
+  {
+    "timestamp": 1780272000,
+    "contributions": 7
+  },
+  {
+    "timestamp": 1780704000,
+    "contributions": 15
+  },
+  {
+    "timestamp": 1780790400,
+    "contributions": 30
+  },
+  {
+    "timestamp": 1780876800,
+    "contributions": 38
+  },
+  {
+    "timestamp": 1780963200,
+    "contributions": 63
+  },
+  {
+    "timestamp": 1781049600,
+    "contributions": 10
+  },
+  {
+    "timestamp": 1781136000,
+    "contributions": 36
+  },
+  {
+    "timestamp": 1781222400,
+    "contributions": 53
+  },
+  {
+    "timestamp": 1781308800,
+    "contributions": 10
+  },
+  {
+    "timestamp": 1781395200,
+    "contributions": 2
+  },
+  {
+    "timestamp": 1781481600,
+    "contributions": 37
+  },
+  {
+    "timestamp": 1781568000,
+    "contributions": 29
+  },
+  {
+    "timestamp": 1781740800,
+    "contributions": 8
+  },
+  {
+    "timestamp": 1782000000,
+    "contributions": 71
+  },
+  {
+    "timestamp": 1782086400,
+    "contributions": 27
+  },
+  {
+    "timestamp": 1782172800,
+    "contributions": 28
+  },
+  {
+    "timestamp": 1782518400,
+    "contributions": 58
+  },
+  {
+    "timestamp": 1782604800,
+    "contributions": 61
+  },
+  {
+    "timestamp": 1782691200,
+    "contributions": 28
+  },
+  {
+    "timestamp": 1782777600,
+    "contributions": 8
+  },
+  {
+    "timestamp": 1783296000,
+    "contributions": 48
+  },
+  {
+    "timestamp": 1783468800,
+    "contributions": 18
+  },
+  {
+    "timestamp": 1783555200,
+    "contributions": 24
+  },
+  {
+    "timestamp": 1783641600,
+    "contributions": 16
+  },
+  {
+    "timestamp": 1783728000,
+    "contributions": 24
+  },
+  {
+    "timestamp": 1783814400,
+    "contributions": 45
+  },
+  {
+    "timestamp": 1783900800,
+    "contributions": 19
+  },
+  {
+    "timestamp": 1784073600,
+    "contributions": 35
+  },
+  {
+    "timestamp": 1784160000,
+    "contributions": 17
+  },
+  {
+    "timestamp": 1784246400,
+    "contributions": 28
+  },
+  {
+    "timestamp": 1784332800,
+    "contributions": 27
+  },
+  {
+    "timestamp": 1784505600,
+    "contributions": 64
+  },
+  {
+    "timestamp": 1784592000,
+    "contributions": 3
+  },
+  {
+    "timestamp": 1785283200,
+    "contributions": 12
+  },
+  {
+    "timestamp": 1785369600,
+    "contributions": 59
+  },
+  {
+    "timestamp": 1785456000,
+    "contributions": 54
+  },
+  {
+    "timestamp": 1785542400,
+    "contributions": 27
+  },
+  {
+    "timestamp": 1785628800,
+    "contributions": 35
+  },
+  {
+    "timestamp": 1785715200,
+    "contributions": 3
+  },
+  {
+    "timestamp": 1785801600,
+    "contributions": 76
+  },
+  {
+    "timestamp": 1785888000,
+    "contributions": 75
+  },
+  {
+    "timestamp": 1785974400,
+    "contributions": 39
+  },
+  {
+    "timestamp": 1786060800,
+    "contributions": 86
+  },
+  {
+    "timestamp": 1786147200,
+    "contributions": 39
+  },
+  {
+    "timestamp": 1786233600,
+    "contributions": 88
+  },
+  {
+    "timestamp": 1786320000,
+    "contributions": 3
+  },
+  {
+    "timestamp": 1786406400,
+    "contributions": 5
+  },
+  {
+    "timestamp": 1786492800,
+    "contributions": 5
+  },
+  {
+    "timestamp": 1786579200,
+    "contributions": 23
+  },
+  {
+    "timestamp": 1786665600,
+    "contributions": 104
+  },
+  {
+    "timestamp": 1786752000,
+    "contributions": 35
+  },
+  {
+    "timestamp": 1786838400,
+    "contributions": 88
+  },
+  {
+    "timestamp": 1786924800,
+    "contributions": 53
+  },
+  {
+    "timestamp": 1787011200,
+    "contributions": 5
+  },
+  {
+    "timestamp": 1787097600,
+    "contributions": 59
+  },
+  {
+    "timestamp": 1787184000,
+    "contributions": 29
+  },
+  {
+    "timestamp": 1787270400,
+    "contributions": 43
+  },
+  {
+    "timestamp": 1787356800,
+    "contributions": 88
+  },
+  {
+    "timestamp": 1787443200,
+    "contributions": 64
+  },
+  {
+    "timestamp": 1787529600,
+    "contributions": 124
+  },
+  {
+    "timestamp": 1787616000,
+    "contributions": 4
+  },
+  {
+    "timestamp": 1787788800,
+    "contributions": 65
+  },
+  {
+    "timestamp": 1787875200,
+    "contributions": 74
+  },
+  {
+    "timestamp": 1787961600,
+    "contributions": 13
+  },
+  {
+    "timestamp": 1788048000,
+    "contributions": 77
+  },
+  {
+    "timestamp": 1788134400,
+    "contributions": 6
+  },
+  {
+    "timestamp": 1789862400,
+    "contributions": 30
+  },
+  {
+    "timestamp": 1789948800,
+    "contributions": 11
+  },
+  {
+    "timestamp": 1790121600,
+    "contributions": 26
+  },
+  {
+    "timestamp": 1790812800,
+    "contributions": 11
+  },
+  {
+    "timestamp": 1790899200,
+    "contributions": 12
+  },
+  {
+    "timestamp": 1790985600,
+    "contributions": 6
+  },
+  {
+    "timestamp": 1791072000,
+    "contributions": 8
+  },
+  {
+    "timestamp": 1791158400,
+    "contributions": 26
+  },
+  {
+    "timestamp": 1791244800,
+    "contributions": 41
+  },
+  {
+    "timestamp": 1791331200,
+    "contributions": 20
+  },
+  {
+    "timestamp": 1791417600,
+    "contributions": 6
+  },
+  {
+    "timestamp": 1791763200,
+    "contributions": 33
+  },
+  {
+    "timestamp": 1791849600,
+    "contributions": 62
+  },
+  {
+    "timestamp": 1791936000,
+    "contributions": 13
+  },
+  {
+    "timestamp": 1792022400,
+    "contributions": 56
+  },
+  {
+    "timestamp": 1792108800,
+    "contributions": 51
+  },
+  {
+    "timestamp": 1792281600,
+    "contributions": 36
+  },
+  {
+    "timestamp": 1792368000,
+    "contributions": 82
+  },
+  {
+    "timestamp": 1792454400,
+    "contributions": 55
+  },
+  {
+    "timestamp": 1792540800,
+    "contributions": 56
+  },
+  {
+    "timestamp": 1792627200,
+    "contributions": 9
+  },
+  {
+    "timestamp": 1792713600,
+    "contributions": 28
+  }
+]
