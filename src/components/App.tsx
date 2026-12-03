@@ -18,7 +18,7 @@ function App() {
   const { preference, theme, choosePreference } = useTheme()
   const [today] = useState(() => toDay(new Date()))
   const years = useMemo(() => yearsWithContributions(SOURCES, today), [today])
-  const { query, setQuery } = useQuery(years)
+  const { query, updateQuery } = useQuery(years)
   const { year } = query
 
   const days = useMemo(() => {
@@ -33,7 +33,7 @@ function App() {
         <ThemeSwitch preference={preference} onChange={choosePreference} />
       </header>
       <div className="filters">
-        <YearFilter years={years} year={year} onChange={(nextYear) => setQuery({ ...query, year: nextYear })} />
+        <YearFilter years={years} year={year} onChange={(nextYear) => updateQuery({ ...query, year: nextYear })} />
       </div>
       <Heatmap days={days} theme={theme} year={year} />
     </main>
