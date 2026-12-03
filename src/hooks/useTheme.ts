@@ -36,27 +36,27 @@ function readSystemTheme(): Theme {
 export interface ThemeState {
   readonly preference: ThemePreference;
   readonly theme: Theme;
-  readonly setPreference: (preference: ThemePreference) => void;
+  readonly choosePreference: (preference: ThemePreference) => void;
 }
 
 /** Keeps the theme preference in storage and on `<html data-theme>`, following the system on `system`. */
 export function useTheme(): ThemeState {
-  const [preference, setPreferenceState] = useState(readStoredPreference);
+  const [preference, setPreference] = useState(readStoredPreference);
   const systemTheme = useSyncExternalStore(subscribeToSystemTheme, readSystemTheme);
 
   useEffect(() => {
     const root = document.documentElement;
     if (preference === 'system') {
-      root.removeAttribute('data-theme');
+      delete root.dataset.theme;
     } else {
-      root.setAttribute('data-theme', preference);
+      root.dataset.theme = preference;
     }
   }, [preference]);
 
-  const setPreference = useCallback((nextPreference: ThemePreference) => {
+  const choosePreference = useCallback((nextPreference: ThemePreference) => {
     storePreference(nextPreference);
-    setPreferenceState(nextPreference);
+    setPreference(nextPreference);
   }, []);
 
-  return { preference, theme: resolveTheme(preference, systemTheme), setPreference };
+  return { preference, theme: resolveTheme(preference, systemTheme), choosePreference };
 }

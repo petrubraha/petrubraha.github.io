@@ -7,7 +7,8 @@ interface YearFilterProps {
 
 function YearFilter({ years, year, onChange }: YearFilterProps) {
   return (
-    <div className="segmented" role="group" aria-label="Year">
+    <fieldset className="segmented">
+      <legend className="visually-hidden">Year</legend>
       <button type="button" aria-pressed={year === undefined} onClick={() => onChange(undefined)}>
         Last year
       </button>
@@ -21,7 +22,7 @@ function YearFilter({ years, year, onChange }: YearFilterProps) {
           {option}
         </button>
       ))}
-    </div>
+    </fieldset>
   );
 }
 
