@@ -54,6 +54,73 @@ h1 {
   font-weight: 400;
 }
 
+.heatmap rect[data-date] {
+  outline: none;
+}
+
+.heatmap rect[data-date]:focus-visible {
+  stroke: var(--page-text) !important;
+  stroke-width: 2px;
+}
+
+.muted {
+  color: var(--muted-text);
+}
+
+.day-popover {
+  z-index: 10;
+  box-sizing: border-box;
+  width: 280px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--page-text);
+  background: var(--page-background);
+  box-shadow: 0 2px 8px light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 40%));
+  pointer-events: none;
+}
+
+.day-popover-total {
+  display: block;
+  font-size: 14px;
+}
+
+.day-popover-rows {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day-popover-row {
+  display: grid;
+  grid-template-columns: 10px 1fr auto;
+  column-gap: 8px;
+  align-items: center;
+  padding: 2px 0;
+}
+
+.day-popover-platform {
+  display: flex;
+  gap: 6px;
+}
+
+.day-popover-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.day-popover-projects {
+  grid-column: 2 / -1;
+  font-size: 12px;
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
 .segmented {
   display: inline-flex;
   border: 1px solid var(--border);
