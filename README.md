@@ -2,6 +2,12 @@
 
 A static website with one contribution heatmap that combines my GitHub, Gitea, Code and GitLab activity, live at [petrubraha.github.io](https://petrubraha.github.io). Each platform has its own hue, so a day's colour hints at where the work happened; hovering, focusing or tapping a day shows its exact count per platform. Year and platform filters live in the URL, so every view can be shared.
 
+## Endpoints
+
+- [gitea](https://host/api/v1/users/petrubraha/heatmap?token=token)
+- [github](https://docs.github.com/en/rest/activity/events?apiVersion=2026-03-10#list-events-for-the-authenticated-user)
+- [gitlab](https://gitlab.com/users/petrubraha/calendar.json)
+
 ## Run Locally
 
 Use Node 22.
@@ -54,12 +60,6 @@ counts --> weights --> day score --> quartiles --> level --> lightness --+
 | Hue        | Colour, tint     | Weights                    | Weighted circular mean of the platforms' hues                          | One per day                          |
 | Lightness  | Tone, shade      | Level, theme               | Fixed value per level: light 0.82, 0.72, 0.62, 0.52; dark reversed     | One per day, shared by its platforms |
 | Saturation | Chroma           | Hue, lightness             | 90% of the most vivid sRGB chroma at that hue and lightness            | One per day                          |
-
-## Endpoints
-
-- [gitea](https://host/api/v1/users/petrubraha/heatmap?token=token)
-- [github](https://docs.github.com/en/rest/activity/events?apiVersion=2026-03-10#list-events-for-the-authenticated-user)
-- [gitlab](https://gitlab.com/users/petrubraha/calendar.json)
 
 ## Code Data
 
