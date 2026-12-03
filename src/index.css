@@ -44,6 +44,16 @@ h1 {
   font-weight: 600;
 }
 
+.heatmap {
+  margin-top: 24px;
+}
+
+.heatmap h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 400;
+}
+
 .segmented {
   display: inline-flex;
   border: 1px solid var(--border);
