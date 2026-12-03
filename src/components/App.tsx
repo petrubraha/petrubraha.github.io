@@ -1,29 +1,29 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState } from 'react';
 
-import { toDay } from '../dates.ts'
-import { mergeDays } from '../heatmap/merge.ts'
-import { calendarYear, rollingYear } from '../heatmap/range.ts'
-import { yearsWithContributions } from '../heatmap/years.ts'
-import { useQuery } from '../hooks/useQuery.ts'
-import { useTheme } from '../hooks/useTheme.ts'
-import { SOURCES } from '../platforms/sources.ts'
-import { togglePlatform } from '../state/query.ts'
-import Heatmap from './Heatmap.tsx'
-import PlatformFilter from './PlatformFilter.tsx'
-import ThemeSwitch from './ThemeSwitch.tsx'
-import YearFilter from './YearFilter.tsx'
+import { toDay } from '../dates.ts';
+import { mergeDays } from '../heatmap/merge.ts';
+import { calendarYear, rollingYear } from '../heatmap/range.ts';
+import { yearsWithContributions } from '../heatmap/years.ts';
+import { useQuery } from '../hooks/useQuery.ts';
+import { useTheme } from '../hooks/useTheme.ts';
+import { SOURCES } from '../platforms/sources.ts';
+import { togglePlatform } from '../state/query.ts';
+import Heatmap from './Heatmap.tsx';
+import PlatformFilter from './PlatformFilter.tsx';
+import ThemeSwitch from './ThemeSwitch.tsx';
+import YearFilter from './YearFilter.tsx';
 
 function App() {
-  const { preference, theme, setPreference } = useTheme()
-  const [today] = useState(() => toDay(new Date()))
-  const years = useMemo(() => yearsWithContributions(SOURCES, today), [today])
-  const { query, setQuery } = useQuery(years)
-  const { year, platforms } = query
+  const { preference, theme, setPreference } = useTheme();
+  const [today] = useState(() => toDay(new Date()));
+  const years = useMemo(() => yearsWithContributions(SOURCES, today), [today]);
+  const { query, setQuery } = useQuery(years);
+  const { year, platforms } = query;
 
   const days = useMemo(() => {
-    const range = year === undefined ? rollingYear(today) : calendarYear(year, today)
-    return mergeDays(SOURCES, platforms, range)
-  }, [today, year, platforms])
+    const range = year === undefined ? rollingYear(today) : calendarYear(year, today);
+    return mergeDays(SOURCES, platforms, range);
+  }, [today, year, platforms]);
 
   return (
     <main>
@@ -32,7 +32,11 @@ function App() {
         <ThemeSwitch preference={preference} onChange={setPreference} />
       </header>
       <div className="filters">
-        <YearFilter years={years} year={year} onChange={(nextYear) => setQuery({ ...query, year: nextYear })} />
+        <YearFilter
+          years={years}
+          year={year}
+          onChange={(nextYear) => setQuery({ ...query, year: nextYear })}
+        />
         <PlatformFilter
           platforms={platforms}
           theme={theme}
@@ -41,7 +45,7 @@ function App() {
       </div>
       <Heatmap days={days} theme={theme} year={year} />
     </main>
-  )
+  );
 }
 
-export default App
+export default App;

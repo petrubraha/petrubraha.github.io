@@ -5,44 +5,46 @@ import {
   useState,
   type FocusEvent,
   type KeyboardEvent,
-} from 'react'
-import { ActivityCalendar, type Activity, type BlockElement } from 'react-activity-calendar'
+} from 'react';
+import { ActivityCalendar, type Activity, type BlockElement } from 'react-activity-calendar';
 
-import { mixHue } from '../color/hue.ts'
-import { shade } from '../color/shade.ts'
-import { dayLabel, headingLabel } from '../heatmap/labels.ts'
-import { stepDay } from '../heatmap/navigation.ts'
-import type { DayRange } from '../heatmap/range.ts'
-import { useActiveDay } from '../hooks/useActiveDay.ts'
-import type { Theme } from '../theme/theme.ts'
-import type { CombinedDay } from '../types.ts'
-import DayPopover from './DayPopover.tsx'
+import { mixHue } from '../color/hue.ts';
+import { shade } from '../color/shade.ts';
+import { dayLabel, headingLabel } from '../heatmap/labels.ts';
+import { stepDay } from '../heatmap/navigation.ts';
+import type { DayRange } from '../heatmap/range.ts';
+import { useActiveDay } from '../hooks/useActiveDay.ts';
+import type { Theme } from '../theme/theme.ts';
+import type { CombinedDay } from '../types.ts';
+import DayPopover from './DayPopover.tsx';
 
 interface HeatmapProps {
-  readonly days: CombinedDay[]
-  readonly theme: Theme
+  readonly days: CombinedDay[];
+  readonly theme: Theme;
   /** The calendar year on show, or `undefined` for the rolling last year. */
-  readonly year: number | undefined
+  readonly year: number | undefined;
 }
 
 function Heatmap({ days, theme, year }: HeatmapProps) {
-  const gridRef = useRef<HTMLDivElement>(null)
-  const { activeDay, activate, clear } = useActiveDay()
-  const [focusedDate, setFocusedDate] = useState<string | undefined>(undefined)
+  const gridRef = useRef<HTMLDivElement>(null);
+  const { activeDay, activate, clear } = useActiveDay();
+  const [focusedDate, setFocusedDate] = useState<string | undefined>(undefined);
 
-  const dayByDate = useMemo(() => new Map(days.map((day) => [day.date, day])), [days])
+  const dayByDate = useMemo(() => new Map(days.map((day) => [day.date, day])), [days]);
   const fillByDate = useMemo(
-    () => new Map(days.map((day) => [day.date, shade(mixHue(day.contributions), day.level, theme)])),
+    () =>
+      new Map(days.map((day) => [day.date, shade(mixHue(day.contributions), day.level, theme)])),
     [days, theme],
-  )
-  const total = useMemo(() => days.reduce((sum, day) => sum + day.count, 0), [days])
-  const range: DayRange = { start: days[0].date, end: days[days.length - 1].date }
-  const tabStopDate = focusedDate !== undefined && dayByDate.has(focusedDate) ? focusedDate : range.end
+  );
+  const total = useMemo(() => days.reduce((sum, day) => sum + day.count, 0), [days]);
+  const range: DayRange = { start: days[0].date, end: days[days.length - 1].date };
+  const tabStopDate =
+    focusedDate !== undefined && dayByDate.has(focusedDate) ? focusedDate : range.end;
 
   const renderBlock = (block: BlockElement, activity: Activity) => {
-    const day = dayByDate.get(activity.date)
+    const day = dayByDate.get(activity.date);
     if (day === undefined) {
-      return block
+      return block;
     }
     return cloneElement(block, {
       fill: fillByDate.get(day.date),
@@ -52,34 +54,36 @@ function Heatmap({ days, theme, year }: HeatmapProps) {
       onPointerEnter: (event) => activate(day.date, event.currentTarget),
       onClick: (event) => activate(day.date, event.currentTarget),
       onFocus: (event) => {
-        setFocusedDate(day.date)
-        activate(day.date, event.currentTarget)
+        setFocusedDate(day.date);
+        activate(day.date, event.currentTarget);
       },
-    })
-  }
+    });
+  };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const currentDate = (event.target as Element).getAttribute('data-date')
+    const currentDate = (event.target as Element).getAttribute('data-date');
     if (currentDate === null) {
-      return
+      return;
     }
-    const nextDate = stepDay(currentDate, event.key, range)
+    const nextDate = stepDay(currentDate, event.key, range);
     if (nextDate === undefined) {
-      return
+      return;
     }
-    event.preventDefault()
-    const nextSquare = gridRef.current?.querySelector<SVGRectElement>(`rect[data-date="${nextDate}"]`)
-    nextSquare?.focus()
-  }
+    event.preventDefault();
+    const nextSquare = gridRef.current?.querySelector<SVGRectElement>(
+      `rect[data-date="${nextDate}"]`,
+    );
+    nextSquare?.focus();
+  };
 
   const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
-    const isFocusLeavingGrid = !event.currentTarget.contains(event.relatedTarget)
+    const isFocusLeavingGrid = !event.currentTarget.contains(event.relatedTarget);
     if (isFocusLeavingGrid) {
-      clear()
+      clear();
     }
-  }
+  };
 
-  const popoverDay = activeDay === undefined ? undefined : dayByDate.get(activeDay.date)
+  const popoverDay = activeDay === undefined ? undefined : dayByDate.get(activeDay.date);
 
   return (
     <section className="heatmap" aria-label="Contribution heatmap">
@@ -97,7 +101,7 @@ function Heatmap({ days, theme, year }: HeatmapProps) {
         <DayPopover day={popoverDay} anchor={activeDay.element} theme={theme} onClose={clear} />
       )}
     </section>
-  )
+  );
 }
 
-export default Heatmap
+export default Heatmap;
