@@ -8,7 +8,9 @@ import {
   useFloating,
   useInteractions,
   useRole,
+  type VirtualElement,
 } from '@floating-ui/react';
+import { useLayoutEffect } from 'react';
 
 import { computeShade } from '../color/shade.ts';
 import { formatDay } from '../dates.ts';
@@ -20,6 +22,19 @@ import type { CombinedDay, PlatformCount } from '../types.ts';
 const ANCHOR_GAP_PX = 8;
 const SCREEN_EDGE_PADDING_PX = 8;
 const SWATCH_LEVEL = 3;
+
+/** The square's column stretched over the whole calendar, so the popover sits beside the grid, not on it. */
+function createColumnReference(anchor: Element): VirtualElement {
+  const calendar = anchor.closest('svg') ?? anchor;
+  return {
+    contextElement: anchor,
+    getBoundingClientRect: () => {
+      const square = anchor.getBoundingClientRect();
+      const grid = calendar.getBoundingClientRect();
+      return new DOMRect(square.x, grid.y, square.width, grid.height);
+    },
+  };
+}
 
 interface DayPopoverProps {
   readonly day: CombinedDay;
@@ -57,7 +72,7 @@ function PlatformRow({ contribution, theme }: PlatformRowProps) {
   );
 }
 
-/** One shared popover with the exact counts of the active day, anchored to its square. */
+/** One shared popover with the exact counts of the active day, below or above the grid in the day's column. */
 function DayPopover({ day, anchor, theme, onClose }: DayPopoverProps) {
   const { refs, floatingStyles, context } = useFloating({
     open: true,
@@ -65,10 +80,13 @@ function DayPopover({ day, anchor, theme, onClose }: DayPopoverProps) {
       if (!isOpen) onClose();
     },
     elements: { reference: anchor },
-    placement: 'top',
+    placement: 'bottom',
     middleware: [offset(ANCHOR_GAP_PX), flip(), shift({ padding: SCREEN_EDGE_PADDING_PX })],
     whileElementsMounted: autoUpdate,
   });
+  useLayoutEffect(() => {
+    refs.setPositionReference(createColumnReference(anchor));
+  }, [anchor, refs]);
   const dismiss = useDismiss(context);
   const role = useRole(context, { role: 'tooltip' });
   const { getFloatingProps } = useInteractions([dismiss, role]);
