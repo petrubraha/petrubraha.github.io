@@ -18,6 +18,9 @@ import type { Theme } from '../theme/theme.ts';
 import type { CombinedDay } from '../types.ts';
 import DayPopover from './DayPopover.tsx';
 
+/** Keys that press a button, as a native `<button>` does. */
+const ACTIVATION_KEYS: ReadonlySet<string> = new Set(['Enter', ' ']);
+
 interface HeatmapProps {
   readonly days: CombinedDay[];
   readonly theme: Theme;
@@ -37,9 +40,39 @@ function Heatmap({ days, theme, year }: HeatmapProps) {
     [days, theme],
   );
   const total = useMemo(() => days.reduce((sum, day) => sum + day.count, 0), [days]);
-  const range: DayRange = { start: days[0].date, end: days[days.length - 1].date };
+  const lastDay = days.at(-1) ?? days[0];
+  const range: DayRange = { start: days[0].date, end: lastDay.date };
   const tabStopDate =
     focusedDate !== undefined && dayByDate.has(focusedDate) ? focusedDate : range.end;
+
+  const handleKeyDown = (event: KeyboardEvent<SVGRectElement>) => {
+    const square = event.currentTarget;
+    const currentDate = square.dataset.date;
+    if (currentDate === undefined) {
+      return;
+    }
+    if (ACTIVATION_KEYS.has(event.key)) {
+      event.preventDefault();
+      activate(currentDate, square);
+      return;
+    }
+    const nextDate = stepDay(currentDate, event.key, range);
+    if (nextDate === undefined) {
+      return;
+    }
+    event.preventDefault();
+    const nextSquare = gridRef.current?.querySelector<SVGRectElement>(
+      `rect[data-date="${nextDate}"]`,
+    );
+    nextSquare?.focus();
+  };
+
+  const handleBlur = (event: FocusEvent<SVGRectElement>) => {
+    const isFocusLeavingGrid = !gridRef.current?.contains(event.relatedTarget);
+    if (isFocusLeavingGrid) {
+      clear();
+    }
+  };
 
   const renderBlock = (block: BlockElement, activity: Activity) => {
     const day = dayByDate.get(activity.date);
@@ -57,30 +90,9 @@ function Heatmap({ days, theme, year }: HeatmapProps) {
         setFocusedDate(day.date);
         activate(day.date, event.currentTarget);
       },
+      onKeyDown: handleKeyDown,
+      onBlur: handleBlur,
     });
-  };
-
-  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const currentDate = (event.target as Element).getAttribute('data-date');
-    if (currentDate === null) {
-      return;
-    }
-    const nextDate = stepDay(currentDate, event.key, range);
-    if (nextDate === undefined) {
-      return;
-    }
-    event.preventDefault();
-    const nextSquare = gridRef.current?.querySelector<SVGRectElement>(
-      `rect[data-date="${nextDate}"]`,
-    );
-    nextSquare?.focus();
-  };
-
-  const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
-    const isFocusLeavingGrid = !event.currentTarget.contains(event.relatedTarget);
-    if (isFocusLeavingGrid) {
-      clear();
-    }
   };
 
   const popoverDay = activeDay === undefined ? undefined : dayByDate.get(activeDay.date);
@@ -88,7 +100,7 @@ function Heatmap({ days, theme, year }: HeatmapProps) {
   return (
     <section className="heatmap" aria-label="Contribution heatmap">
       <h2>{headingLabel(total, year)}</h2>
-      <div ref={gridRef} onKeyDown={handleKeyDown} onBlur={handleBlur} onPointerLeave={clear}>
+      <div ref={gridRef} onPointerLeave={clear}>
         <ActivityCalendar
           data={days}
           colorScheme={theme}
