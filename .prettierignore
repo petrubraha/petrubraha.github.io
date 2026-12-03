@@ -1,0 +1,4 @@
+# Source data is never edited by hand or by tools.
+src/data/
+archive/
+package-lock.json

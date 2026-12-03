@@ -1,14 +1,14 @@
-import type { ThemePreference } from '../theme/theme.ts'
+import type { ThemePreference } from '../theme/theme.ts';
 
 const OPTIONS: readonly { readonly preference: ThemePreference; readonly label: string }[] = [
   { preference: 'light', label: 'Light' },
   { preference: 'dark', label: 'Dark' },
   { preference: 'system', label: 'System' },
-]
+];
 
 interface ThemeSwitchProps {
-  readonly preference: ThemePreference
-  readonly onChange: (preference: ThemePreference) => void
+  readonly preference: ThemePreference;
+  readonly onChange: (preference: ThemePreference) => void;
 }
 
 function ThemeSwitch({ preference, onChange }: ThemeSwitchProps) {
@@ -26,7 +26,7 @@ function ThemeSwitch({ preference, onChange }: ThemeSwitchProps) {
         </button>
       ))}
     </fieldset>
-  )
+  );
 }
 
-export default ThemeSwitch
+export default ThemeSwitch;

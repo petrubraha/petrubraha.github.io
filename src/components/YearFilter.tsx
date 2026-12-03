@@ -1,8 +1,8 @@
 interface YearFilterProps {
-  readonly years: readonly number[]
+  readonly years: readonly number[];
   /** The selected year, or `undefined` for the rolling last year. */
-  readonly year: number | undefined
-  readonly onChange: (year: number | undefined) => void
+  readonly year: number | undefined;
+  readonly onChange: (year: number | undefined) => void;
 }
 
 function YearFilter({ years, year, onChange }: YearFilterProps) {
@@ -13,12 +13,17 @@ function YearFilter({ years, year, onChange }: YearFilterProps) {
         Last year
       </button>
       {years.map((option) => (
-        <button key={option} type="button" aria-pressed={option === year} onClick={() => onChange(option)}>
+        <button
+          key={option}
+          type="button"
+          aria-pressed={option === year}
+          onClick={() => onChange(option)}
+        >
           {option}
         </button>
       ))}
     </fieldset>
-  )
+  );
 }
 
-export default YearFilter
+export default YearFilter;

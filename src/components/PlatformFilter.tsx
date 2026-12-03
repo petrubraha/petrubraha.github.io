@@ -1,14 +1,14 @@
-import { shade } from '../color/shade.ts'
-import { PLATFORMS } from '../platforms/catalog.ts'
-import type { Theme } from '../theme/theme.ts'
-import type { PlatformSlug } from '../types.ts'
+import { shade } from '../color/shade.ts';
+import { PLATFORMS } from '../platforms/catalog.ts';
+import type { Theme } from '../theme/theme.ts';
+import type { PlatformSlug } from '../types.ts';
 
-const SWATCH_LEVEL = 3
+const SWATCH_LEVEL = 3;
 
 interface PlatformFilterProps {
-  readonly platforms: readonly PlatformSlug[]
-  readonly theme: Theme
-  readonly onToggle: (slug: PlatformSlug) => void
+  readonly platforms: readonly PlatformSlug[];
+  readonly theme: Theme;
+  readonly onToggle: (slug: PlatformSlug) => void;
 }
 
 /** One toggle chip per platform; the chips double as the colour legend. */
@@ -17,8 +17,8 @@ function PlatformFilter({ platforms, theme, onToggle }: PlatformFilterProps) {
     <fieldset className="chips">
       <legend className="visually-hidden">Platforms</legend>
       {PLATFORMS.map((platform) => {
-        const isSelected = platforms.includes(platform.slug)
-        const isLastSelected = isSelected && platforms.length === 1
+        const isSelected = platforms.includes(platform.slug);
+        const isLastSelected = isSelected && platforms.length === 1;
         return (
           <button
             key={platform.slug}
@@ -37,10 +37,10 @@ function PlatformFilter({ platforms, theme, onToggle }: PlatformFilterProps) {
             <span>{platform.name}</span>
             <span className="muted">{platform.organization}</span>
           </button>
-        )
+        );
       })}
     </fieldset>
-  )
+  );
 }
 
-export default PlatformFilter
+export default PlatformFilter;

@@ -17,7 +17,7 @@ npm ci
 npm run dev
 ```
 
-`npm test` runs the unit tests with coverage, `npm run lint` runs `oxlint`, and `npm run build` writes the site to `dist/`. Every push to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`.
+`npm test` runs the unit tests in `tst/` with coverage, `npm run lint` runs `oxlint`, `npm run format` applies Prettier (with semicolons) and `npm run build` writes the site to `dist/`. Every push to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`.
 
 ## How the Colours Work
 
