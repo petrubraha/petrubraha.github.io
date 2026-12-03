@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { addDays, formatDay, parseDay, toDay } from '../src/dates.ts';
+import { addDays, extractUtcDay, formatDay, parseDay } from '../src/dates.ts';
 
 describe('test environment', () => {
   it('runs in a timezone far from UTC', () => {
@@ -18,9 +18,9 @@ describe('parseDay', () => {
   });
 });
 
-describe('toDay', () => {
+describe('extractUtcDay', () => {
   it('uses the UTC day, not the local one', () => {
-    expect(toDay(new Date('2026-04-14T23:30:00Z'))).toBe('2026-04-14');
+    expect(extractUtcDay(new Date('2026-04-14T23:30:00Z'))).toBe('2026-04-14');
   });
 });
 

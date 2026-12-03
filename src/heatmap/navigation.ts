@@ -15,7 +15,7 @@ const DAY_STEP_BY_KEY: Readonly<Record<string, number>> = {
  * Gives the day an arrow key moves to, staying put at the range edges.
  * Returns `undefined` for any other key.
  */
-export function stepDay(day: string, key: string, range: DayRange): string | undefined {
+export function findNextDay(day: string, key: string, range: DayRange): string | undefined {
   const step = DAY_STEP_BY_KEY[key];
   if (step === undefined) {
     return undefined;

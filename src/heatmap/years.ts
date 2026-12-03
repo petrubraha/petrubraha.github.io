@@ -6,7 +6,7 @@ const YEAR_LENGTH = 4;
  * Lists the years with a non-zero count on any platform up to today, newest first.
  * It ignores the platform filter, so the year buttons stay put while chips change.
  */
-export function yearsWithContributions(sources: PlatformSources, today: string): number[] {
+export function listYearsWithContributions(sources: PlatformSources, today: string): number[] {
   const years = new Set<number>();
   for (const dailyCounts of Object.values(sources)) {
     for (const { date, count } of dailyCounts) {
