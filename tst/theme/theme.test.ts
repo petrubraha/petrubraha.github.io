@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { parseTheme, resolveTheme } from './theme.ts'
+import { parseTheme, resolveTheme } from '../../src/theme/theme.ts'
 
 describe('parseTheme', () => {
   it.each(['light', 'dark', 'system'])('keeps the valid value %s', (stored) => {

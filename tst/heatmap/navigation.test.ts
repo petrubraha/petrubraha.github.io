@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { stepDay } from './navigation.ts'
+import { stepDay } from '../../src/heatmap/navigation.ts'
 
 const RANGE = { start: '2026-01-01', end: '2026-01-31' }
 

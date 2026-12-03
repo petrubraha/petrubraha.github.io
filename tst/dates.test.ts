@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { addDays, formatDay, parseDay, toDay } from './dates.ts'
+import { addDays, formatDay, parseDay, toDay } from '../src/dates.ts'
 
 describe('test environment', () => {
   it('runs in a timezone far from UTC', () => {

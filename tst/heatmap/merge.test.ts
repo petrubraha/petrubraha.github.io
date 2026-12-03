@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
-import { SOURCES, type PlatformSources } from '../platforms/sources.ts'
-import type { CombinedDay } from '../types.ts'
-import { mergeDays } from './merge.ts'
-import { calendarYear, rollingYear, ROLLING_YEAR_DAYS } from './range.ts'
+import { mergeDays } from '../../src/heatmap/merge.ts'
+import { calendarYear, rollingYear, ROLLING_YEAR_DAYS } from '../../src/heatmap/range.ts'
+import { SOURCES, type PlatformSources } from '../../src/platforms/sources.ts'
+import type { CombinedDay } from '../../src/types.ts'
 
 const TODAY = '2026-12-02'
 const JANUARY_FIRST_WEEK = { start: '2026-01-01', end: '2026-01-07' }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { createSeries, median, weighDay } from './weights.ts'
+import { createSeries, median, weighDay } from '../../src/heatmap/weights.ts'
 
 describe('median', () => {
   it.each([

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { countLabel, dayLabel, headingLabel } from './labels.ts'
+import { countLabel, dayLabel, headingLabel } from '../../src/heatmap/labels.ts'
 
 describe('countLabel', () => {
   it.each([

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import giteaFile from '../data/gitea.heatmap.json'
-import { parseGitea } from './gitea.ts'
+import { parseGitea } from '../../src/adapters/gitea.ts'
+import giteaFile from '../../src/data/gitea.heatmap.json'
 
 const MIDNIGHT_2026_03_18 = 1773792000
 const FIFTEEN_MINUTES_IN_SECONDS = 900

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { SOURCES, type PlatformSources } from '../platforms/sources.ts'
-import { yearsWithContributions } from './years.ts'
+import { yearsWithContributions } from '../../src/heatmap/years.ts'
+import { SOURCES, type PlatformSources } from '../../src/platforms/sources.ts'
 
 const TODAY = '2026-12-02'
 

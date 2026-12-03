@@ -16,7 +16,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],
-      exclude: ['src/components/**', 'src/hooks/**', 'src/main.tsx', 'src/**/*.test.ts'],
+      exclude: ['src/components/**', 'src/hooks/**', 'src/main.tsx'],
       thresholds: {
         lines: COVERAGE_THRESHOLD_PERCENT,
         branches: COVERAGE_THRESHOLD_PERCENT,

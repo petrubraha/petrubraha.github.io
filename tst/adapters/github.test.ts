@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
-import codeFile from '../data/code.heatmap.json'
-import githubFile from '../data/github.heatmap.json'
-import type { DailyCount } from '../types.ts'
-import { parseCode } from './code.ts'
-import { parseGithub, type CalendarFile } from './github.ts'
+import { parseCode } from '../../src/adapters/code.ts'
+import { parseGithub, type CalendarFile } from '../../src/adapters/github.ts'
+import codeFile from '../../src/data/code.heatmap.json'
+import githubFile from '../../src/data/github.heatmap.json'
+import type { DailyCount } from '../../src/types.ts'
 
 const YEAR_LENGTH = 4
 
