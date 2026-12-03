@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
 import { mergeDays } from '../../src/heatmap/merge.ts';
-import { calendarYear, rollingYear, ROLLING_YEAR_DAYS } from '../../src/heatmap/range.ts';
+import {
+  createCalendarYear,
+  createRollingYear,
+  ROLLING_YEAR_DAYS,
+} from '../../src/heatmap/range.ts';
 import { SOURCES, type PlatformSources } from '../../src/platforms/sources.ts';
 import type { CombinedDay } from '../../src/types.ts';
 
@@ -23,7 +27,7 @@ const SAMPLE_SOURCES: PlatformSources = {
   code: [{ date: '2026-01-05', count: 0 }],
 };
 
-function totalOf(days: readonly CombinedDay[]): number {
+function sumDayCounts(days: readonly CombinedDay[]): number {
   return days.reduce((total, day) => total + day.count, 0);
 }
 
@@ -76,13 +80,15 @@ describe('mergeDays', () => {
   });
 
   it('cuts the future zero days of the real GitHub file at today', () => {
-    const days = mergeDays(SOURCES, ['github'], rollingYear(TODAY));
+    const days = mergeDays(SOURCES, ['github'], createRollingYear(TODAY));
     expect(days).toHaveLength(ROLLING_YEAR_DAYS);
     expect(days[days.length - 1].date).toBe(TODAY);
   });
 
   it('keeps the real yearly totals', () => {
-    expect(totalOf(mergeDays(SOURCES, ['github'], calendarYear(2025, TODAY)))).toBe(1053);
-    expect(totalOf(mergeDays(SOURCES, ['code'], calendarYear(2025, TODAY)))).toBe(773);
+    expect(sumDayCounts(mergeDays(SOURCES, ['github'], createCalendarYear(2025, TODAY)))).toBe(
+      1053,
+    );
+    expect(sumDayCounts(mergeDays(SOURCES, ['code'], createCalendarYear(2025, TODAY)))).toBe(773);
   });
 });

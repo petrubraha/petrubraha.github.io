@@ -1,32 +1,32 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  calendarYear,
-  daysInRange,
+  createCalendarYear,
+  createRollingYear,
   isInRange,
-  rollingYear,
+  listDaysInRange,
   ROLLING_YEAR_DAYS,
 } from '../../src/heatmap/range.ts';
 
 const TODAY = '2026-12-02';
 
-describe('rollingYear', () => {
+describe('createRollingYear', () => {
   it('ends today and spans 365 days', () => {
-    const range = rollingYear(TODAY);
+    const range = createRollingYear(TODAY);
     expect(range).toEqual({ start: '2025-12-03', end: TODAY });
-    expect(daysInRange(range)).toHaveLength(ROLLING_YEAR_DAYS);
+    expect(listDaysInRange(range)).toHaveLength(ROLLING_YEAR_DAYS);
   });
 });
 
-describe('calendarYear', () => {
+describe('createCalendarYear', () => {
   it('covers a whole past year', () => {
-    const range = calendarYear(2024, TODAY);
+    const range = createCalendarYear(2024, TODAY);
     expect(range).toEqual({ start: '2024-01-01', end: '2024-12-31' });
-    expect(daysInRange(range)).toHaveLength(366);
+    expect(listDaysInRange(range)).toHaveLength(366);
   });
 
   it('cuts the current year at today', () => {
-    expect(calendarYear(2026, TODAY)).toEqual({ start: '2026-01-01', end: TODAY });
+    expect(createCalendarYear(2026, TODAY)).toEqual({ start: '2026-01-01', end: TODAY });
   });
 });
 
@@ -43,9 +43,9 @@ describe('isInRange', () => {
   });
 });
 
-describe('daysInRange', () => {
+describe('listDaysInRange', () => {
   it('lists every day oldest first', () => {
-    expect(daysInRange({ start: '2025-12-30', end: '2026-01-01' })).toEqual([
+    expect(listDaysInRange({ start: '2025-12-30', end: '2026-01-01' })).toEqual([
       '2025-12-30',
       '2025-12-31',
       '2026-01-01',
@@ -53,6 +53,6 @@ describe('daysInRange', () => {
   });
 
   it('rejects an empty range', () => {
-    expect(() => daysInRange({ start: '2026-01-02', end: '2026-01-01' })).toThrow(RangeError);
+    expect(() => listDaysInRange({ start: '2026-01-02', end: '2026-01-01' })).toThrow(RangeError);
   });
 });

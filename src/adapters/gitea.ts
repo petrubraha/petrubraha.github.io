@@ -1,4 +1,4 @@
-import { toDay } from '../dates.ts';
+import { extractUtcDay } from '../dates.ts';
 import type { DailyCount } from '../types.ts';
 
 const MILLISECONDS_PER_SECOND = 1000;
@@ -16,7 +16,7 @@ export type GiteaFile = readonly GiteaBucket[];
 export function parseGitea(file: GiteaFile): DailyCount[] {
   const countsByDay = new Map<string, number>();
   for (const bucket of file) {
-    const day = toDay(new Date(bucket.timestamp * MILLISECONDS_PER_SECOND));
+    const day = extractUtcDay(new Date(bucket.timestamp * MILLISECONDS_PER_SECOND));
     const previousCount = countsByDay.get(day) ?? 0;
     countsByDay.set(day, previousCount + bucket.contributions);
   }

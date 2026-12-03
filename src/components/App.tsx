@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 
-import { toDay } from '../dates.ts';
+import { extractUtcDay } from '../dates.ts';
 import { mergeDays } from '../heatmap/merge.ts';
-import { calendarYear, rollingYear } from '../heatmap/range.ts';
-import { yearsWithContributions } from '../heatmap/years.ts';
+import { createCalendarYear, createRollingYear } from '../heatmap/range.ts';
+import { listYearsWithContributions } from '../heatmap/years.ts';
 import { useQuery } from '../hooks/useQuery.ts';
 import { useTheme } from '../hooks/useTheme.ts';
 import { SOURCES } from '../platforms/sources.ts';
@@ -15,13 +15,13 @@ import YearFilter from './YearFilter.tsx';
 
 function App() {
   const { preference, theme, choosePreference } = useTheme();
-  const [today] = useState(() => toDay(new Date()));
-  const years = useMemo(() => yearsWithContributions(SOURCES, today), [today]);
+  const [today] = useState(() => extractUtcDay(new Date()));
+  const years = useMemo(() => listYearsWithContributions(SOURCES, today), [today]);
   const { query, updateQuery } = useQuery(years);
   const { year, platforms } = query;
 
   const days = useMemo(() => {
-    const range = year === undefined ? rollingYear(today) : calendarYear(year, today);
+    const range = year === undefined ? createRollingYear(today) : createCalendarYear(year, today);
     return mergeDays(SOURCES, platforms, range);
   }, [today, year, platforms]);
 

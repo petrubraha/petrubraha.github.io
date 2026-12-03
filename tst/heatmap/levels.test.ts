@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { assignLevels, quartiles } from '../../src/heatmap/levels.ts';
+import { assignLevels, computeQuartiles } from '../../src/heatmap/levels.ts';
 
-describe('quartiles', () => {
+describe('computeQuartiles', () => {
   it('uses nearest-rank values', () => {
-    expect(quartiles([8, 1, 7, 2, 6, 3, 5, 4])).toEqual([2, 4, 6]);
+    expect(computeQuartiles([8, 1, 7, 2, 6, 3, 5, 4])).toEqual([2, 4, 6]);
   });
 });
 

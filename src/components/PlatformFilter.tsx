@@ -1,4 +1,4 @@
-import { shade } from '../color/shade.ts';
+import { computeShade } from '../color/shade.ts';
 import { PLATFORMS } from '../platforms/catalog.ts';
 import type { Theme } from '../theme/theme.ts';
 import type { PlatformSlug } from '../types.ts';
@@ -31,7 +31,7 @@ function PlatformFilter({ platforms, theme, onToggle }: PlatformFilterProps) {
           >
             <span
               className="swatch"
-              style={{ background: shade(platform.hue, SWATCH_LEVEL, theme) }}
+              style={{ background: computeShade(platform.hue, SWATCH_LEVEL, theme) }}
               aria-hidden="true"
             />
             <span>{platform.name}</span>

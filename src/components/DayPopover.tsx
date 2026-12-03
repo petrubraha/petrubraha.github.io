@@ -12,9 +12,9 @@ import {
 } from '@floating-ui/react';
 import { useLayoutEffect } from 'react';
 
-import { shade } from '../color/shade.ts';
+import { computeShade } from '../color/shade.ts';
 import { formatDay } from '../dates.ts';
-import { countLabel } from '../heatmap/labels.ts';
+import { formatCountLabel } from '../heatmap/labels.ts';
 import { PLATFORMS_BY_SLUG } from '../platforms/catalog.ts';
 import type { Theme } from '../theme/theme.ts';
 import type { CombinedDay, PlatformCount } from '../types.ts';
@@ -53,7 +53,7 @@ function PlatformRow({ contribution, theme }: PlatformRowProps) {
   if (platform === undefined) {
     return null;
   }
-  const swatchColor = shade(platform.hue, SWATCH_LEVEL, theme);
+  const swatchColor = computeShade(platform.hue, SWATCH_LEVEL, theme);
 
   return (
     <li className="day-popover-row">
@@ -102,7 +102,7 @@ function DayPopover({ day, anchor, theme, onClose }: DayPopoverProps) {
         {...getFloatingProps()}
       >
         <div className="muted">{formatDay(day.date)}</div>
-        <strong className="day-popover-total">{countLabel(day.count)}</strong>
+        <strong className="day-popover-total">{formatCountLabel(day.count)}</strong>
         {rows.length > 0 && (
           <ul className="day-popover-rows">
             {rows.map((contribution) => (
