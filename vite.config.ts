@@ -13,7 +13,6 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: 'node',
-    passWithNoTests: true,
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],
