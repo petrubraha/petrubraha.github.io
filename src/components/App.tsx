@@ -12,7 +12,7 @@ import ThemeSwitch from './ThemeSwitch.tsx'
 const ALL_PLATFORM_SLUGS = PLATFORMS.map((platform) => platform.slug)
 
 function App() {
-  const { preference, theme, setPreference } = useTheme()
+  const { preference, theme, choosePreference } = useTheme()
   const [today] = useState(() => toDay(new Date()))
   const days = useMemo(() => mergeDays(SOURCES, ALL_PLATFORM_SLUGS, rollingYear(today)), [today])
 
@@ -20,7 +20,7 @@ function App() {
     <main>
       <header className="page-header">
         <h1>Contribution Log</h1>
-        <ThemeSwitch preference={preference} onChange={setPreference} />
+        <ThemeSwitch preference={preference} onChange={choosePreference} />
       </header>
       <Heatmap days={days} theme={theme} year={undefined} />
     </main>
