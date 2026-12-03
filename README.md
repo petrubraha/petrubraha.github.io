@@ -35,6 +35,26 @@ score 3 above Q3 of the visible days -> level 4 -> lightness 0.52 in light theme
 
 Filters change the inputs: another year changes the medians, and excluding a platform removes its hue and weight from every day. Weights, scores, quartiles and levels are then recomputed, so the same day can get a different hue and lightness in another view.
 
+### Order of Computation
+
+Saturation comes last because it depends on both the hue and the lightness.
+
+```
+counts --> weights --> day score --> quartiles --> level --> lightness --+
+              |                                                          +--> saturation --> colour
+              +-------------------------------------------> hue ---------+
+```
+
+| Step       | Also called      | Determined by              | How it's computed                                                      | Scope                                |
+| ---------- | ---------------- | -------------------------- | ---------------------------------------------------------------------- | ------------------------------------ |
+| Weight     | Normalized count | Raw count, platform median | count ÷ the platform's median non-zero day                             | One per platform per day             |
+| Score      | Day score        | Weights                    | Sum of the day's weights                                               | One per day                          |
+| Quartiles  | Q1, Q2, Q3       | Scores                     | Nearest rank of the sorted non-zero scores: position `ceil(k × n / 4)` | Shared by all visible days           |
+| Level      | Intensity        | Score, quartiles           | 0 if empty; 1 up to Q1, 2 up to Q2, 3 up to Q3, 4 above                | One per day                          |
+| Hue        | Colour, tint     | Weights                    | Weighted circular mean of the platforms' hues                          | One per day                          |
+| Lightness  | Tone, shade      | Level, theme               | Fixed value per level: light 0.82, 0.72, 0.62, 0.52; dark reversed     | One per day, shared by its platforms |
+| Saturation | Chroma           | Hue, lightness             | 90% of the most vivid sRGB chroma at that hue and lightness            | One per day                          |
+
 ## Endpoints
 
 - [gitea](https://host/api/v1/users/petrubraha/heatmap?token=token)
