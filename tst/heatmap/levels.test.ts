@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { assignLevels, quartiles } from './levels.ts'
+import { assignLevels, quartiles } from '../../src/heatmap/levels.ts'
 
 describe('quartiles', () => {
   it('uses nearest-rank values', () => {

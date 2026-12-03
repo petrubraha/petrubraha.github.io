@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { calendarYear, daysInRange, isInRange, rollingYear, ROLLING_YEAR_DAYS } from './range.ts'
+import { calendarYear, daysInRange, isInRange, rollingYear, ROLLING_YEAR_DAYS } from '../../src/heatmap/range.ts'
 
 const TODAY = '2026-12-02'
 

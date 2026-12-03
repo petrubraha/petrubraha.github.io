@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { parseQuery, serializeQuery, togglePlatform, type ViewQuery } from './query.ts'
+import { parseQuery, serializeQuery, togglePlatform, type ViewQuery } from '../../src/state/query.ts'
 
 const YEARS = [2026, 2025, 2024, 2023]
 const ALL_PLATFORMS = ['github', 'gitea', 'code', 'gitlab']

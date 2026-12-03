@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import gitlabFile from '../data/gitlab.heatmap.json'
-import { parseGitlab } from './gitlab.ts'
+import { parseGitlab } from '../../src/adapters/gitlab.ts'
+import gitlabFile from '../../src/data/gitlab.heatmap.json'
 
 describe('parseGitlab', () => {
   it('gives no days for an empty object', () => {

@@ -1,10 +1,10 @@
 import { converter } from 'culori/fn'
 import { describe, expect, it } from 'vitest'
 
-import { PLATFORMS } from '../platforms/catalog.ts'
-import type { Theme } from '../theme/theme.ts'
-import type { Level } from '../types.ts'
-import { shade } from './shade.ts'
+import { shade } from '../../src/color/shade.ts'
+import { PLATFORMS } from '../../src/platforms/catalog.ts'
+import type { Theme } from '../../src/theme/theme.ts'
+import type { Level } from '../../src/types.ts'
 
 const toOklch = converter('oklch')
 

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
-import { GITHUB, GITLAB } from '../platforms/catalog.ts'
-import type { PlatformCount, PlatformSlug } from '../types.ts'
-import { mixHue } from './hue.ts'
+import { mixHue } from '../../src/color/hue.ts'
+import { GITHUB, GITLAB } from '../../src/platforms/catalog.ts'
+import type { PlatformCount, PlatformSlug } from '../../src/types.ts'
 
 const PRECISION_DIGITS = 6
 
