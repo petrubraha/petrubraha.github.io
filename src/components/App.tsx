@@ -14,10 +14,10 @@ import ThemeSwitch from './ThemeSwitch.tsx';
 import YearFilter from './YearFilter.tsx';
 
 function App() {
-  const { preference, theme, setPreference } = useTheme();
+  const { preference, theme, choosePreference } = useTheme();
   const [today] = useState(() => extractUtcDay(new Date()));
   const years = useMemo(() => listYearsWithContributions(SOURCES, today), [today]);
-  const { query, setQuery } = useQuery(years);
+  const { query, updateQuery } = useQuery(years);
   const { year, platforms } = query;
 
   const days = useMemo(() => {
@@ -29,18 +29,18 @@ function App() {
     <main>
       <header className="page-header">
         <h1>Contribution Log</h1>
-        <ThemeSwitch preference={preference} onChange={setPreference} />
+        <ThemeSwitch preference={preference} onChange={choosePreference} />
       </header>
       <div className="filters">
         <YearFilter
           years={years}
           year={year}
-          onChange={(nextYear) => setQuery({ ...query, year: nextYear })}
+          onChange={(nextYear) => updateQuery({ ...query, year: nextYear })}
         />
         <PlatformFilter
           platforms={platforms}
           theme={theme}
-          onToggle={(slug) => setQuery({ ...query, platforms: togglePlatform(platforms, slug) })}
+          onToggle={(slug) => updateQuery({ ...query, platforms: togglePlatform(platforms, slug) })}
         />
       </div>
       <Heatmap days={days} theme={theme} year={year} />
