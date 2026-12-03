@@ -1,12 +1,22 @@
-import { cloneElement, useMemo } from 'react'
+import {
+  cloneElement,
+  useMemo,
+  useRef,
+  useState,
+  type FocusEvent,
+  type KeyboardEvent,
+} from 'react'
 import { ActivityCalendar, type Activity, type BlockElement } from 'react-activity-calendar'
 
 import { mixHue } from '../color/hue.ts'
 import { shade } from '../color/shade.ts'
+import { dayLabel, headingLabel } from '../heatmap/labels.ts'
+import { stepDay } from '../heatmap/navigation.ts'
+import type { DayRange } from '../heatmap/range.ts'
+import { useActiveDay } from '../hooks/useActiveDay.ts'
 import type { Theme } from '../theme/theme.ts'
 import type { CombinedDay } from '../types.ts'
-
-const COUNT_FORMAT = new Intl.NumberFormat('en-US')
+import DayPopover from './DayPopover.tsx'
 
 interface HeatmapProps {
   readonly days: CombinedDay[]
@@ -15,35 +25,77 @@ interface HeatmapProps {
   readonly year: number | undefined
 }
 
-function headingText(total: number, year: number | undefined): string {
-  const noun = total === 1 ? 'contribution' : 'contributions'
-  const period = year === undefined ? 'the last year' : String(year)
-  return `${COUNT_FORMAT.format(total)} ${noun} in ${period}`
-}
-
 function Heatmap({ days, theme, year }: HeatmapProps) {
+  const gridRef = useRef<HTMLDivElement>(null)
+  const { activeDay, activate, clear } = useActiveDay()
+  const [focusedDate, setFocusedDate] = useState<string | undefined>(undefined)
+
   const dayByDate = useMemo(() => new Map(days.map((day) => [day.date, day])), [days])
+  const fillByDate = useMemo(
+    () => new Map(days.map((day) => [day.date, shade(mixHue(day.contributions), day.level, theme)])),
+    [days, theme],
+  )
   const total = useMemo(() => days.reduce((sum, day) => sum + day.count, 0), [days])
+  const range: DayRange = { start: days[0].date, end: days[days.length - 1].date }
+  const tabStopDate = focusedDate !== undefined && dayByDate.has(focusedDate) ? focusedDate : range.end
 
   const renderBlock = (block: BlockElement, activity: Activity) => {
     const day = dayByDate.get(activity.date)
     if (day === undefined) {
       return block
     }
-    const fill = shade(mixHue(day.contributions), day.level, theme)
-    return cloneElement(block, { fill })
+    return cloneElement(block, {
+      fill: fillByDate.get(day.date),
+      role: 'button',
+      tabIndex: day.date === tabStopDate ? 0 : -1,
+      'aria-label': dayLabel(day),
+      onPointerEnter: (event) => activate(day.date, event.currentTarget),
+      onClick: (event) => activate(day.date, event.currentTarget),
+      onFocus: (event) => {
+        setFocusedDate(day.date)
+        activate(day.date, event.currentTarget)
+      },
+    })
   }
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const currentDate = (event.target as Element).getAttribute('data-date')
+    if (currentDate === null) {
+      return
+    }
+    const nextDate = stepDay(currentDate, event.key, range)
+    if (nextDate === undefined) {
+      return
+    }
+    event.preventDefault()
+    const nextSquare = gridRef.current?.querySelector<SVGRectElement>(`rect[data-date="${nextDate}"]`)
+    nextSquare?.focus()
+  }
+
+  const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
+    const isFocusLeavingGrid = !event.currentTarget.contains(event.relatedTarget)
+    if (isFocusLeavingGrid) {
+      clear()
+    }
+  }
+
+  const popoverDay = activeDay === undefined ? undefined : dayByDate.get(activeDay.date)
 
   return (
     <section className="heatmap" aria-label="Contribution heatmap">
-      <h2>{headingText(total, year)}</h2>
-      <ActivityCalendar
-        data={days}
-        colorScheme={theme}
-        showColorLegend={false}
-        showTotalCount={false}
-        renderBlock={renderBlock}
-      />
+      <h2>{headingLabel(total, year)}</h2>
+      <div ref={gridRef} onKeyDown={handleKeyDown} onBlur={handleBlur} onPointerLeave={clear}>
+        <ActivityCalendar
+          data={days}
+          colorScheme={theme}
+          showColorLegend={false}
+          showTotalCount={false}
+          renderBlock={renderBlock}
+        />
+      </div>
+      {activeDay !== undefined && popoverDay !== undefined && (
+        <DayPopover day={popoverDay} anchor={activeDay.element} theme={theme} onClose={clear} />
+      )}
     </section>
   )
 }
