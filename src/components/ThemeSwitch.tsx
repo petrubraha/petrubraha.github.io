@@ -13,7 +13,8 @@ interface ThemeSwitchProps {
 
 function ThemeSwitch({ preference, onChange }: ThemeSwitchProps) {
   return (
-    <div className="segmented" role="group" aria-label="Theme">
+    <fieldset className="segmented">
+      <legend className="visually-hidden">Theme</legend>
       {OPTIONS.map((option) => (
         <button
           key={option.preference}
@@ -24,7 +25,7 @@ function ThemeSwitch({ preference, onChange }: ThemeSwitchProps) {
           {option.label}
         </button>
       ))}
-    </div>
+    </fieldset>
   )
 }
 

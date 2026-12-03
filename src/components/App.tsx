@@ -15,7 +15,7 @@ import YearFilter from './YearFilter.tsx'
 const ALL_PLATFORM_SLUGS = PLATFORMS.map((platform) => platform.slug)
 
 function App() {
-  const { preference, theme, setPreference } = useTheme()
+  const { preference, theme, choosePreference } = useTheme()
   const [today] = useState(() => toDay(new Date()))
   const years = useMemo(() => yearsWithContributions(SOURCES, today), [today])
   const { query, setQuery } = useQuery(years)
@@ -30,7 +30,7 @@ function App() {
     <main>
       <header className="page-header">
         <h1>Contribution Log</h1>
-        <ThemeSwitch preference={preference} onChange={setPreference} />
+        <ThemeSwitch preference={preference} onChange={choosePreference} />
       </header>
       <div className="filters">
         <YearFilter years={years} year={year} onChange={(nextYear) => setQuery({ ...query, year: nextYear })} />
