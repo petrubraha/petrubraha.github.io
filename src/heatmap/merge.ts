@@ -1,0 +1,52 @@
+import type { PlatformSources } from '../platforms/sources.ts'
+import type {
+  CombinedDay,
+  DailyCount,
+  PlatformCount,
+  PlatformSlug,
+} from '../types.ts'
+import { assignLevels } from './levels.ts'
+import { daysInRange, isInRange, type DayRange } from './range.ts'
+import { createSeries, weighDay, type PlatformSeries } from './weights.ts'
+
+/** Sums the non-zero counts that fall inside the range, keyed by day. */
+function countsInRange(dailyCounts: readonly DailyCount[], range: DayRange): Map<string, number> {
+  const countsByDay = new Map<string, number>()
+  for (const { date, count } of dailyCounts) {
+    if (count > 0 && isInRange(date, range)) {
+      countsByDay.set(date, (countsByDay.get(date) ?? 0) + count)
+    }
+  }
+  return countsByDay
+}
+
+function sumOf(contributions: readonly PlatformCount[], field: 'count' | 'weight'): number {
+  return contributions.reduce((total, contribution) => total + contribution[field], 0)
+}
+
+/** Zero-fills the range and combines the selected platforms into one entry per day. */
+export function mergeDays(
+  sources: PlatformSources,
+  platforms: readonly PlatformSlug[],
+  range: DayRange,
+): CombinedDay[] {
+  const series: PlatformSeries[] = []
+  for (const platform of platforms) {
+    const platformSeries = createSeries(platform, countsInRange(sources[platform], range))
+    if (platformSeries !== undefined) {
+      series.push(platformSeries)
+    }
+  }
+
+  const days = daysInRange(range)
+  const contributionsByDay = days.map((day) => weighDay(day, series))
+  const scores = contributionsByDay.map((contributions) => sumOf(contributions, 'weight'))
+  const levels = assignLevels(scores)
+
+  return days.map((date, index) => ({
+    date,
+    count: sumOf(contributionsByDay[index], 'count'),
+    level: levels[index],
+    contributions: contributionsByDay[index],
+  }))
+}
