@@ -1,0 +1,35 @@
+{
+  "name": "contribution-log",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "test": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@floating-ui/react": "0.27.20",
+    "culori": "4.0.2",
+    "react": "19.3.1",
+    "react-activity-calendar": "3.2.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/culori": "4.0.1",
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "oxlint": "1.95.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.2"
+  }
+}
