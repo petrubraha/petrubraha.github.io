@@ -14,7 +14,8 @@ interface PlatformFilterProps {
 /** One toggle chip per platform; the chips double as the colour legend. */
 function PlatformFilter({ platforms, theme, onToggle }: PlatformFilterProps) {
   return (
-    <div className="chips" role="group" aria-label="Platforms">
+    <fieldset className="chips">
+      <legend className="visually-hidden">Platforms</legend>
       {PLATFORMS.map((platform) => {
         const isSelected = platforms.includes(platform.slug)
         const isLastSelected = isSelected && platforms.length === 1
@@ -38,7 +39,7 @@ function PlatformFilter({ platforms, theme, onToggle }: PlatformFilterProps) {
           </button>
         )
       })}
-    </div>
+    </fieldset>
   )
 }
 
