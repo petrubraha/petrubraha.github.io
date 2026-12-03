@@ -6,25 +6,24 @@ import { calendarYear, rollingYear } from '../heatmap/range.ts'
 import { yearsWithContributions } from '../heatmap/years.ts'
 import { useQuery } from '../hooks/useQuery.ts'
 import { useTheme } from '../hooks/useTheme.ts'
-import { PLATFORMS } from '../platforms/catalog.ts'
 import { SOURCES } from '../platforms/sources.ts'
+import { togglePlatform } from '../state/query.ts'
 import Heatmap from './Heatmap.tsx'
+import PlatformFilter from './PlatformFilter.tsx'
 import ThemeSwitch from './ThemeSwitch.tsx'
 import YearFilter from './YearFilter.tsx'
-
-const ALL_PLATFORM_SLUGS = PLATFORMS.map((platform) => platform.slug)
 
 function App() {
   const { preference, theme, setPreference } = useTheme()
   const [today] = useState(() => toDay(new Date()))
   const years = useMemo(() => yearsWithContributions(SOURCES, today), [today])
   const { query, setQuery } = useQuery(years)
-  const { year } = query
+  const { year, platforms } = query
 
   const days = useMemo(() => {
     const range = year === undefined ? rollingYear(today) : calendarYear(year, today)
-    return mergeDays(SOURCES, ALL_PLATFORM_SLUGS, range)
-  }, [today, year])
+    return mergeDays(SOURCES, platforms, range)
+  }, [today, year, platforms])
 
   return (
     <main>
@@ -34,6 +33,11 @@ function App() {
       </header>
       <div className="filters">
         <YearFilter years={years} year={year} onChange={(nextYear) => setQuery({ ...query, year: nextYear })} />
+        <PlatformFilter
+          platforms={platforms}
+          theme={theme}
+          onToggle={(slug) => setQuery({ ...query, platforms: togglePlatform(platforms, slug) })}
+        />
       </div>
       <Heatmap days={days} theme={theme} year={year} />
     </main>
