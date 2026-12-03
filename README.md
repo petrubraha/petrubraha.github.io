@@ -13,6 +13,26 @@ npm run dev
 
 `npm test` runs the unit tests with coverage, `npm run lint` runs `oxlint`, and `npm run build` writes the site to `dist/`. Every push to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`.
 
+## How the Colours Work
+
+Each platform has one fixed hue in the OKLCH colour space: GitHub 145°, Gitea 195°, Code 260° and GitLab 305°. Counts are first turned into weights: a platform's count divided by its median non-zero day in the visible range, so a typical day on any platform weighs about 1.
+
+- **Combined hue:** a day's hue is the circular mean of its platforms' hues, each weighted by that platform's weight. Only the hue is averaged; the chroma (saturation) is set afterwards to 90% of the most vivid sRGB value for that hue and lightness, so a mix never turns grey.
+
+```
+GitHub weight 1 (145°) + GitLab weight 1 (305°) -> 225°, a teal blue between the two
+GitHub weight 3 + GitLab weight 1 -> leans toward GitHub's green
+```
+
+- **Shared tone:** each day has one lightness, not one per platform. The day's score is the sum of its weights over the selected platforms, and the score's quartile in the visible range gives a level from 1 to 4. Light theme maps levels 1 to 4 to lightness 0.82, 0.72, 0.62 and 0.52 (busier is darker); dark theme reverses it. Days without contributions are grey.
+
+```
+GitHub 10 (median 5) + Gitea 3 (median 3) -> score 2 + 1 = 3
+score 3 above Q3 of the visible days -> level 4 -> lightness 0.52 in light theme
+```
+
+The levels and medians are recomputed when the year or platform filter changes, so the same day can get a different shade in another view.
+
 ## Endpoints
 
 - [gitea](https://host/api/v1/users/petrubraha/heatmap?token=token)
