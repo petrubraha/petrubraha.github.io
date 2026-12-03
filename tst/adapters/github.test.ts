@@ -8,7 +8,7 @@ import type { DailyCount } from '../../src/types.ts';
 
 const YEAR_LENGTH = 4;
 
-function sumByYear(days: readonly DailyCount[]): Record<string, number> {
+function sumCountsByYear(days: readonly DailyCount[]): Record<string, number> {
   const totals: Record<string, number> = {};
   for (const day of days) {
     const year = day.date.slice(0, YEAR_LENGTH);
@@ -39,7 +39,7 @@ describe('parseGithub', () => {
   });
 
   it('keeps every yearly total of the GitHub file', () => {
-    const totals = sumByYear(parseGithub(githubFile));
+    const totals = sumCountsByYear(parseGithub(githubFile));
     expect(totals).toEqual(githubFile.total);
     expect(totals['2025']).toBe(1053);
   });
@@ -47,7 +47,7 @@ describe('parseGithub', () => {
 
 describe('parseCode', () => {
   it('keeps every yearly total of the Code file', () => {
-    const totals = sumByYear(parseCode(codeFile));
+    const totals = sumCountsByYear(parseCode(codeFile));
     expect(totals).toEqual(codeFile.total);
     expect(totals['2025']).toBe(773);
   });

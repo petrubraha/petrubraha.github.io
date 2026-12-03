@@ -9,12 +9,12 @@ export interface DayRange {
   readonly end: string;
 }
 
-export function rollingYear(today: string): DayRange {
+export function createRollingYear(today: string): DayRange {
   return { start: addDays(today, 1 - ROLLING_YEAR_DAYS), end: today };
 }
 
 /** Jan 1 to Dec 31 of the year, cut at today. */
-export function calendarYear(year: number, today: string): DayRange {
+export function createCalendarYear(year: number, today: string): DayRange {
   const start = `${year}-01-01`;
   const yearEnd = `${year}-12-31`;
   const end = yearEnd < today ? yearEnd : today;
@@ -26,7 +26,7 @@ export function isInRange(day: string, range: DayRange): boolean {
 }
 
 /** Lists every day of a non-empty range, oldest first. */
-export function daysInRange(range: DayRange): string[] {
+export function listDaysInRange(range: DayRange): string[] {
   if (range.start > range.end) {
     throw new RangeError(`Empty range from ${range.start} to ${range.end}`);
   }

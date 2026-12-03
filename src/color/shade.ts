@@ -33,7 +33,7 @@ const OUT_OF_GAMUT_CHROMA = 0.4;
 const GAMUT_CHROMA_SHARE = 0.9;
 
 /** Gives the hex colour of a day square; level 0 is the theme's neutral grey. */
-export function shade(hue: number, level: Level, theme: Theme): string {
+export function computeShade(hue: number, level: Level, theme: Theme): string {
   if (level === 0) {
     return EMPTY_DAY_BY_THEME[theme];
   }

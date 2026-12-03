@@ -9,9 +9,9 @@ import {
 import { ActivityCalendar, type Activity, type BlockElement } from 'react-activity-calendar';
 
 import { mixHue } from '../color/hue.ts';
-import { shade } from '../color/shade.ts';
-import { dayLabel, headingLabel } from '../heatmap/labels.ts';
-import { stepDay } from '../heatmap/navigation.ts';
+import { computeShade } from '../color/shade.ts';
+import { formatDayLabel, formatHeadingLabel } from '../heatmap/labels.ts';
+import { findNextDay } from '../heatmap/navigation.ts';
 import type { DayRange } from '../heatmap/range.ts';
 import { useActiveDay } from '../hooks/useActiveDay.ts';
 import type { Theme } from '../theme/theme.ts';
@@ -33,7 +33,9 @@ function Heatmap({ days, theme, year }: HeatmapProps) {
   const dayByDate = useMemo(() => new Map(days.map((day) => [day.date, day])), [days]);
   const fillByDate = useMemo(
     () =>
-      new Map(days.map((day) => [day.date, shade(mixHue(day.contributions), day.level, theme)])),
+      new Map(
+        days.map((day) => [day.date, computeShade(mixHue(day.contributions), day.level, theme)]),
+      ),
     [days, theme],
   );
   const total = useMemo(() => days.reduce((sum, day) => sum + day.count, 0), [days]);
@@ -50,7 +52,7 @@ function Heatmap({ days, theme, year }: HeatmapProps) {
       fill: fillByDate.get(day.date),
       role: 'button',
       tabIndex: day.date === tabStopDate ? 0 : -1,
-      'aria-label': dayLabel(day),
+      'aria-label': formatDayLabel(day),
       onPointerEnter: (event) => activate(day.date, event.currentTarget),
       onClick: (event) => activate(day.date, event.currentTarget),
       onFocus: (event) => {
@@ -65,7 +67,7 @@ function Heatmap({ days, theme, year }: HeatmapProps) {
     if (currentDate === null) {
       return;
     }
-    const nextDate = stepDay(currentDate, event.key, range);
+    const nextDate = findNextDay(currentDate, event.key, range);
     if (nextDate === undefined) {
       return;
     }
@@ -87,7 +89,7 @@ function Heatmap({ days, theme, year }: HeatmapProps) {
 
   return (
     <section className="heatmap" aria-label="Contribution heatmap">
-      <h2>{headingLabel(total, year)}</h2>
+      <h2>{formatHeadingLabel(total, year)}</h2>
       <div ref={gridRef} onKeyDown={handleKeyDown} onBlur={handleBlur} onPointerLeave={clear}>
         <ActivityCalendar
           data={days}

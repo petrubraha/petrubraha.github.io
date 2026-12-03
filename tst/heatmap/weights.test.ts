@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'vitest';
 
-import { createSeries, median, weighDay } from '../../src/heatmap/weights.ts';
+import { computeMedian, createSeries, weighDay } from '../../src/heatmap/weights.ts';
 
-describe('median', () => {
+describe('computeMedian', () => {
   it.each([
     [[5], 5],
     [[9, 1, 4], 4],
     [[4, 1, 3, 10], 3.5],
   ])('of %j is %d', (values, expected) => {
-    expect(median(values)).toBe(expected);
+    expect(computeMedian(values)).toBe(expected);
   });
 
   it('rejects an empty list', () => {
-    expect(() => median([])).toThrow(RangeError);
+    expect(() => computeMedian([])).toThrow(RangeError);
   });
 });
 

@@ -9,7 +9,7 @@ export interface PlatformSeries {
   readonly median: number;
 }
 
-export function median(values: readonly number[]): number {
+export function computeMedian(values: readonly number[]): number {
   if (values.length === 0) {
     throw new RangeError('Cannot take the median of no values');
   }
@@ -27,7 +27,7 @@ export function createSeries(
   if (countsByDay.size === 0) {
     return undefined;
   }
-  return { platform, countsByDay, median: median([...countsByDay.values()]) };
+  return { platform, countsByDay, median: computeMedian([...countsByDay.values()]) };
 }
 
 /** Lists the day's non-zero contributions, each weighted by its platform's median day. */
